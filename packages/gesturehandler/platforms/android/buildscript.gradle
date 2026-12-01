@@ -1,0 +1,6 @@
+repositories {
+    mavenCentral()
+}
+dependencies {
+    classpath "org.nativescript:gradle-api:0.2.0"
+}
