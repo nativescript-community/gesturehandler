@@ -44,6 +44,8 @@
 * [API](#api)
 			* [TypeScript](#typescript)
 * [GestureRootView](#gesturerootview)
+* [Svelte 5](#svelte-5)
+	* [Another tag name](#another-tag-name)
 * [Overriding Nativescript gestures](#overriding-nativescript-gestures)
 * [Credits](#credits)
 	* [Examples:](#examples)
@@ -126,6 +128,48 @@ Now about the API. All the gestures for the react counterpart exist with the sam
 For the gestures to work correctly we need a `root` view which knows how to handle the gestures.
 If using `Page` (thus `Frame`) you don't need to do anything.
 In case you don't (drawer root view, modals, ...) then you can wrap your views in a `GestureRootView` which inherits `GridLayout`
+
+
+[](#svelte-5)
+
+## Svelte 5
+
+`@nativescript-community/gesturehandler/svelte5` registers `<gesturerootview>` and types it, with the gesture attributes the plugin adds to every view (`tapGestureOptions`, `panGestureOptions`, `doubleTapGestureOptions`, `longPressGestureOptions`, `swipeGestureOptions`, `pinchGestureOptions`, `rotationGestureOptions`, `exclusiveTouch`, `disallowInterceptTouch`) for `svelte-check`:
+
+```ts
+import { register } from '@nativescript-community/gesturehandler/svelte5';
+
+register(); // registers `gesturerootview`, nothing is loaded until the tag is used
+```
+
+```svelte
+<gesturerootview rows="auto" panGestureOptions={{ minDist: 5 }}>
+    <label text="drag me" tapGestureOptions={(view, tag, rootTag) => ({ numberOfTaps: 1 })}></label>
+</gesturerootview>
+```
+
+The `*GestureOptions` and `exclusiveTouch` / `disallowInterceptTouch` attributes are not tied to a tag name: they are typed on every element, whatever name it is registered under.
+
+### Another tag name
+
+To use the root view under another name, register it and declare its attributes (the exported `GestureRootViewAttributes`), in a `.ts` file of your app:
+
+```ts
+import { registerNativeViewElement } from '@nativescript-community/svelte-native/dom';
+import type { GestureRootViewAttributes } from '@nativescript-community/gesturehandler/svelte5';
+
+registerNativeViewElement('myroot', () => require('@nativescript-community/gesturehandler').GestureRootView);
+
+declare global {
+    namespace svelteNative.JSX {
+        interface IntrinsicElements {
+            myroot: GestureRootViewAttributes;
+        }
+    }
+}
+```
+
+At runtime the case of the name does not matter (svelte-native lower-cases it). `svelte-check` only types a tag written exactly as it is declared in `IntrinsicElements`: `<myRoot>` for a declared `myroot` is accepted but not checked. Declare the name in lowercase and write it in lowercase.
 
 
 [](#overriding-nativescript-gestures)
