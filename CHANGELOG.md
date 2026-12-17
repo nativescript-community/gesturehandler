@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.2.0](https://github.com/nativescript-community/gesturehandler/compare/v2.1.1...v2.2.0) (2026-12-17)
+
+### Features
+
+* **svelte5:** add register() for gesturerootview and document custom tag names ([773a62e](https://github.com/nativescript-community/gesturehandler/commit/773a62ee80256268b2e38c57439ab0ea26b054d9))
+* **svelte5:** declare the gesture attributes and the gesturerootview element for svelte-check ([94a6432](https://github.com/nativescript-community/gesturehandler/commit/94a64323dc54efce5a52fd4b8175b64c4ed82e4f))
+
 ## [2.1.1](https://github.com/nativescript-community/gesturehandler/compare/v2.1.0...v2.1.1) (2026-11-21)
 
 ### Bug Fixes
