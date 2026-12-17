@@ -132,6 +132,9 @@ In case you don't (drawer root view, modals, ...) then you can wrap your views i
 
 [](#svelte-5)
 
+
+[](#svelte-5)
+
 ## Svelte 5
 
 `@nativescript-community/gesturehandler/svelte5` registers `<gesturerootview>` and types it, with the gesture attributes the plugin adds to every view (`tapGestureOptions`, `panGestureOptions`, `doubleTapGestureOptions`, `longPressGestureOptions`, `swipeGestureOptions`, `pinchGestureOptions`, `rotationGestureOptions`, `exclusiveTouch`, `disallowInterceptTouch`) for `svelte-check`:
