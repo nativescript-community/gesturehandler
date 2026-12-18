@@ -22,6 +22,7 @@ import {
     GestureStateEventData,
     GestureTouchEventData,
     HandlerType,
+    PanEdge,
     ManagerBase,
     OptionsTypeMap,
     ROOT_GESTURE_HANDLER_TAG,
@@ -33,7 +34,7 @@ import {
     nativeProperty
 } from './gesturehandler.common';
 import { observe as gestureObserve } from './gestures_override';
-export { GestureState, GestureHandlerStateEvent, GestureHandlerTouchEvent, GestureStateEventData, GestureTouchEventData, HandlerType, ViewInitEvent, ViewDisposeEvent };
+export { GestureState, GestureHandlerStateEvent, GestureHandlerTouchEvent, GestureStateEventData, GestureTouchEventData, HandlerType, PanEdge, ViewInitEvent, ViewDisposeEvent };
 
 export enum FlingDirection {
     DIRECTION_LEFT = UISwipeGestureRecognizerDirection.Left,
@@ -278,6 +279,8 @@ export class PanHandler extends Handler<PanGestureHandler, PanGestureHandlerOpti
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) activeOffsetYEnd: number;
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) failOffsetYStart: number;
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) failOffsetYEnd: number;
+    @nativeProperty startEdges: number;
+    @nativeProperty startEdgeWidth: number;
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) minVelocity: number;
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) minVelocityX: number;
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) minVelocityY: number;

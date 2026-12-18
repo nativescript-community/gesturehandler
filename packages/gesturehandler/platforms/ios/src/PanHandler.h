@@ -34,5 +34,7 @@
 - (void)setActiveOffsetYEnd:(CGFloat)value;
 - (void)setFailOffsetYStart:(CGFloat)value;
 - (void)setFailOffsetYEnd:(CGFloat)value;
+- (void)setStartEdges:(NSUInteger)value;
+- (void)setStartEdgeWidth:(CGFloat)value;
 
 @end
