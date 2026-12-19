@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.3.0](https://github.com/nativescript-community/gesturehandler/compare/v2.2.0...v2.3.0) (2026-12-19)
+
+### Features
+
+* **pan:** start only at an edge of the view ([1a3d583](https://github.com/nativescript-community/gesturehandler/commit/1a3d5831aa1c8866c9b3a24ed3c7687fbb4a11cb))
+
 ## [2.2.0](https://github.com/nativescript-community/gesturehandler/compare/v2.1.1...v2.2.0) (2026-12-17)
 
 ### Features
