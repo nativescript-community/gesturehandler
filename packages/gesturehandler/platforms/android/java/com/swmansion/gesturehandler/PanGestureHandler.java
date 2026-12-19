@@ -5,6 +5,7 @@ import android.util.Log;
 import android.content.Context;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
+import android.view.View;
 import android.view.ViewConfiguration;
 
 public class PanGestureHandler extends GestureHandler<PanGestureHandler> {
@@ -44,6 +45,15 @@ public class PanGestureHandler extends GestureHandler<PanGestureHandler> {
 
   private boolean mAverageTouches;
 
+  public static final int EDGE_TOP = 1;
+  public static final int EDGE_LEFT = 2;
+  public static final int EDGE_BOTTOM = 4;
+  public static final int EDGE_RIGHT = 8;
+  private static final float DEFAULT_START_EDGE_WIDTH_DP = 20;
+
+  private int mStartEdges = 0;
+  private float mStartEdgeWidth;
+
   /**
    * On Android when there are multiple pointers on the screen pan gestures most
    * often just consider the last placed pointer. The behaviour on iOS is quite
@@ -63,6 +73,7 @@ public class PanGestureHandler extends GestureHandler<PanGestureHandler> {
     ViewConfiguration vc = ViewConfiguration.get(context);
     int touchSlop = vc.getScaledTouchSlop();
     mMinDistSq = touchSlop * touchSlop;
+    mStartEdgeWidth = DEFAULT_START_EDGE_WIDTH_DP * context.getResources().getDisplayMetrics().density;
   }
 
   public PanGestureHandler setActiveOffsetXStart(float activeOffsetXStart) {
@@ -117,6 +128,23 @@ public class PanGestureHandler extends GestureHandler<PanGestureHandler> {
 
   public PanGestureHandler setMaxPointers(int maxPointers) {
     mMaxPointers = maxPointers;
+    return this;
+  }
+
+  /**
+   * @param startEdges a mask of EDGE_*: the pan only starts when the first touch is within the start edge width of
+   *                   one of these edges of the view. 0 (default): anywhere
+   */
+  public PanGestureHandler setStartEdges(int startEdges) {
+    mStartEdges = startEdges;
+    return this;
+  }
+
+  /**
+   * @param startEdgeWidth in pixels
+   */
+  public PanGestureHandler setStartEdgeWidth(float startEdgeWidth) {
+    mStartEdgeWidth = startEdgeWidth;
     return this;
   }
 
@@ -210,6 +238,19 @@ public class PanGestureHandler extends GestureHandler<PanGestureHandler> {
     return false;
   }
 
+  private boolean startsAtEdge(MotionEvent event) {
+    if (mStartEdges == 0) {
+      return true;
+    }
+    float x = event.getX();
+    float y = event.getY();
+    View view = getView();
+    return ((mStartEdges & EDGE_TOP) != 0 && y < mStartEdgeWidth)
+        || ((mStartEdges & EDGE_LEFT) != 0 && x < mStartEdgeWidth)
+        || ((mStartEdges & EDGE_BOTTOM) != 0 && y > view.getHeight() - mStartEdgeWidth)
+        || ((mStartEdges & EDGE_RIGHT) != 0 && x > view.getWidth() - mStartEdgeWidth);
+  }
+
   @Override
   protected void onHandle(MotionEvent event) {
     int state = getState();
@@ -231,6 +272,10 @@ public class PanGestureHandler extends GestureHandler<PanGestureHandler> {
     }
 
     if (state == STATE_UNDETERMINED && event.getPointerCount() >= mMinPointers) {
+      if (!startsAtEdge(event)) {
+        fail();
+        return;
+      }
       mStartX = mLastX;
       mStartY = mLastY;
       mOffsetX = 0;

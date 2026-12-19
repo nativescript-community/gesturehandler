@@ -140,6 +140,14 @@ export abstract class ManagerBase extends Observable {
     abstract createGestureHandler<T extends HandlerType>(handlerName: T, handlerTag: number, config?: OptionsTypeMap[T]): TypeMap[T];
 }
 
+/** The edges of a view, a mask: the values of UIRectEdge, `startEdges` of a pan */
+export enum PanEdge {
+    TOP = 1,
+    LEFT = 2,
+    BOTTOM = 4,
+    RIGHT = 8
+}
+
 export enum GestureState {
     UNDETERMINED,
     FAILED,
