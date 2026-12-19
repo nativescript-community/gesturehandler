@@ -19,6 +19,7 @@ import {
     GestureStateEventData,
     GestureTouchEventData,
     HandlerType,
+    PanEdge,
     ManagerBase,
     OptionsTypeMap,
     ROOT_GESTURE_HANDLER_TAG,
@@ -31,7 +32,7 @@ import {
 } from './gesturehandler.common';
 import { observe as gestureObserve } from './gestures_override';
 
-export { GestureState, GestureHandlerStateEvent, GestureHandlerTouchEvent, GestureStateEventData, GestureTouchEventData, HandlerType, ViewInitEvent, ViewDisposeEvent };
+export { GestureState, GestureHandlerStateEvent, GestureHandlerTouchEvent, GestureStateEventData, GestureTouchEventData, HandlerType, PanEdge, ViewInitEvent, ViewDisposeEvent };
 
 let PageLayout: typeof com.nativescript.gesturehandler.PageLayout;
 class PageGestureExtended extends Page {
@@ -369,6 +370,8 @@ export class PanGestureHandler extends Handler<com.swmansion.gesturehandler.PanG
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) activeOffsetYEnd: number;
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) failOffsetYStart: number;
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) failOffsetYEnd: number;
+    @nativeProperty startEdges: number;
+    @nativeProperty({ converter: { toNative: Utils.layout.toDevicePixels, fromNative: Utils.layout.toDeviceIndependentPixels } }) startEdgeWidth: number;
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) minVelocity: number;
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) minVelocityX: number;
     @nativeProperty({ converter: { fromNative: Utils.layout.toDevicePixels } }) minVelocityY: number;

@@ -24,6 +24,8 @@
 @property (nonatomic) CGFloat activeOffsetYEnd;
 @property (nonatomic) CGFloat failOffsetYStart;
 @property (nonatomic) CGFloat failOffsetYEnd;
+@property (nonatomic) NSUInteger startEdges;
+@property (nonatomic) CGFloat startEdgeWidth;
 
 
 - (id)initWithGestureHandler:(GestureHandler*)gestureHandler;
@@ -54,6 +56,8 @@
     _activeOffsetYEnd = NAN;
     _failOffsetYStart = NAN;
     _failOffsetYEnd = NAN;
+    _startEdges = 0;
+    _startEdgeWidth = 20;
     _hasCustomActivationCriteria = NO;
 #if !TARGET_OS_TV
     _realMinimumNumberOfTouches = self.minimumNumberOfTouches;
@@ -81,11 +85,28 @@
 #endif
   [super touchesBegan:touches withEvent:event];
 
+  if (_startEdges != 0 && self.numberOfTouches == 1 && ![self startsAtEdge]) {
+    self.state = UIGestureRecognizerStateFailed;
+    return;
+  }
+
   // we check for active before UIGestureRecognizerStateBegan because otherwise
   // we dont behave as Android and activate on first touch
   if (![_gestureHandler.delegate gestureHandler:_gestureHandler shouldActivateForEvent:[_gestureHandler eventExtraData:self]]) {
     self.state = UIGestureRecognizerStateFailed;
   }
+}
+
+// the first touch is within startEdgeWidth of one of the startEdges (UIRectEdge mask) of the view: the edges of the
+// view, not of the screen, as UIScreenEdgePanGestureRecognizer does, so it works for a view that floats off the screen edge
+- (BOOL)startsAtEdge
+{
+  CGPoint point = [self locationInView:self.view];
+  CGSize size = self.view.bounds.size;
+  return ((_startEdges & UIRectEdgeTop) && point.y < _startEdgeWidth)
+  || ((_startEdges & UIRectEdgeLeft) && point.x < _startEdgeWidth)
+  || ((_startEdges & UIRectEdgeBottom) && point.y > size.height - _startEdgeWidth)
+  || ((_startEdges & UIRectEdgeRight) && point.x > size.width - _startEdgeWidth);
 }
 
 - (void)touchesMoved:(NSSet<UITouch *> *)touches withEvent:(UIEvent *)event
@@ -234,6 +255,8 @@
   APPLY_FLOAT_PROP(activeOffsetYEnd);
   APPLY_FLOAT_PROP(failOffsetYStart);
   APPLY_FLOAT_PROP(failOffsetYEnd);
+  APPLY_NAMED_INT_PROP(startEdges, @"startEdges");
+  APPLY_FLOAT_PROP(startEdgeWidth);
   
 #if !TARGET_OS_TV
   APPLY_NAMED_INT_PROP(minimumNumberOfTouches, @"minPointers");
@@ -302,6 +325,12 @@
 }
 - (void)setFailOffsetYStart:(CGFloat)value {
   ((BetterPanGestureRecognizer*)_recognizer).failOffsetYStart = value;
+}
+- (void)setStartEdges:(NSUInteger)value {
+  ((BetterPanGestureRecognizer*)_recognizer).startEdges = value;
+}
+- (void)setStartEdgeWidth:(CGFloat)value {
+  ((BetterPanGestureRecognizer*)_recognizer).startEdgeWidth = value;
 }
 - (void)setFailOffsetYEnd:(CGFloat)value {
   ((BetterPanGestureRecognizer*)_recognizer).failOffsetYEnd = value;

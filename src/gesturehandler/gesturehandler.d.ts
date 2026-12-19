@@ -3,7 +3,7 @@ import Observable from '@nativescript-community/observable';
 import { View } from '@nativescript/core';
 import { BaseGestureRootView, HandlerType, OptionsTypeMap, TypeMap } from './gesturehandler.common';
 
-export { GestureState, GestureHandlerStateEvent, GestureHandlerTouchEvent, GestureStateEventData, GestureTouchEventData, HandlerType } from './gesturehandler.common';
+export { GestureState, GestureHandlerStateEvent, GestureHandlerTouchEvent, GestureStateEventData, GestureTouchEventData, HandlerType, PanEdge } from './gesturehandler.common';
 // export * from './gesturehandler.ios';
 
 declare module '@nativescript/core/ui/core/view' {
@@ -112,6 +112,10 @@ export interface PanGestureHandlerOptions extends HandlerOptions {
     activeOffsetYEnd?: number;
     failOffsetYStart?: number;
     failOffsetYEnd?: number;
+    /** A `PanEdge` mask (the edges of a UIScreenEdgePanGestureRecognizer, but of the view, not of the screen): the pan only starts when the first touch lands within `startEdgeWidth` of one of these edges of the view. 0 (default) = anywhere */
+    startEdges?: number;
+    /** dips, default 20 */
+    startEdgeWidth?: number;
     /** iOS only: UIScrollTypeMask of the scroll events (mouse wheel, trackpad) the pan also reacts to: 1 discrete, 2 continuous, 3 both. 0 (default) = touches only.
      * `shouldStartGesture` is called for them too, to let a parent scroll view take the scroll instead.
      */
@@ -128,6 +132,8 @@ export class PanGestureHandler extends Handler<any, PanGestureHandlerOptions> {
     activeOffsetYEnd: number;
     failOffsetYStart: number;
     failOffsetYEnd: number;
+    startEdges: number;
+    startEdgeWidth: number;
     allowedScrollTypes: number;
 }
 export interface NativeViewGestureHandlerOptions extends HandlerOptions {
