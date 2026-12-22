@@ -436,7 +436,7 @@ public class GestureHandler<T extends GestureHandler> {
       bottom = view.getHeight();
     } else {
       // TODO: can we find a way to cache sClipRect ?
-      if  (!view.getLocalVisibleRect(sClipRect)) {
+      if  (!GestureHandlerOrchestrator.getVisibleRectInViewCoords(view, sClipRect)) {
         return false;
       }
       left = sClipRect.left;
