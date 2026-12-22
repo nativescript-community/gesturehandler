@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.3.1](https://github.com/nativescript-community/gesturehandler/compare/v2.3.0...v2.3.1) (2026-12-22)
+
+### Bug Fixes
+
+* **android:** hit test views that scroll their own content ([71c3dbc](https://github.com/nativescript-community/gesturehandler/commit/71c3dbc3081d017f261f0bd8cfa3b64ab75c8208))
+
 ## [2.3.0](https://github.com/nativescript-community/gesturehandler/compare/v2.2.0...v2.3.0) (2026-12-19)
 
 ### Features
