@@ -576,12 +576,22 @@ public class GestureHandlerOrchestrator {
     return false;
   }
 
+  // getLocalVisibleRect is shifted by the scroll of the view itself (a TextView that scrolls its text, a ScrollView),
+  // while touch points are in the unscrolled coordinates of the view
+  static boolean getVisibleRectInViewCoords(View view, Rect outRect) {
+    if (!view.getLocalVisibleRect(outRect)) {
+      return false;
+    }
+    outRect.offset(-view.getScrollX(), -view.getScrollY());
+    return true;
+  }
+
   private static boolean isTransformedTouchPointInView(float x, float y, View child) {
     if (hasRotationOrScale(child)) {
       return x >= 0 && x <= child.getWidth() && y >= 0 && y <= child.getHeight();
     }
     // TODO: can we find a way to cache sClipRect as call it quite a lot?
-    if  (!child.getLocalVisibleRect(sClipRect)) {
+    if  (!getVisibleRectInViewCoords(child, sClipRect)) {
       return false;
     }
     return x >= sClipRect.left && x <= sClipRect.right && y >= sClipRect.top && y <= sClipRect.bottom;
